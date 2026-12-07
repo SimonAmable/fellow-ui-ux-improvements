@@ -1,0 +1,6 @@
+{
+  "name": "Fellow — Action Items",
+  "description": "Manage, organize, and review meeting action items with AI suggestions and Ask Fellow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

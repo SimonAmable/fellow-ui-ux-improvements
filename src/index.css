@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+:root {
+  --vividAI: rgb(197, 185, 250);
+  --vividRoyal: rgb(89, 148, 242);
+  --askFellowGradientStart: #8b5cf6;
+  --askFellowGradientEnd: #5994f2;
+  --royal400: rgb(143, 182, 246);
+  --royal100: rgb(235, 242, 253);
+  --veryVividRoyal: rgb(178, 205, 249);
+  --veryMutedRoyal: rgb(0, 51, 134);
+  --secondaryTextColor: rgb(180, 196, 204);
+  --accent-heading-emphasis: 500 0.906rem / 1.42857 "Sharp Grotesk", "Space Grotesk", Inter, system-ui, -apple-system, sans-serif;
+  --font-royal: rgb(143, 182, 246);
+  --dividerColor-rgb: 59, 71, 77;
+  --veryMutedGrey: rgb(39, 50, 56);
+  --linkColor: rgb(143, 182, 246);
+  --baseLayerColor: rgb(16, 22, 26);
+  --surfaceColor: rgb(24, 34, 38);
+  --grey800-rgb: 82, 96, 102;
+  --grey500-rgb: 154, 171, 178;
+  --primaryTextColor: rgb(255, 255, 255);
+  --secondaryButtonHoverColor: rgba(245, 245, 247, 0.1);
+  --askFellowMessageInputShadowColor: #8b5cf6;
+  --completionColor: rgb(37, 184, 120);
+  --primaryColor: rgb(0, 90, 235);
+  --font-ui: Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Sharp Grotesk", "Space Grotesk", Inter, system-ui, -apple-system, sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --accent-heading-emphasis: 500 0.9375rem / 1.46667 "Sharp Grotesk", "Space Grotesk", Inter, system-ui, -apple-system, sans-serif;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--primaryTextColor);
+  background-color: var(--baseLayerColor);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    background-color: var(--surfaceColor);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom thin dark scrollbars */
+.styledScroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 171, 178, 0.28) transparent;
+}
+.styledScroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.styledScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.styledScroll::-webkit-scrollbar-thumb {
+  background-color: rgba(154, 171, 178, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.styledScroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(154, 171, 178, 0.42);
+}
+
+/* Waving hand animation on Checklist bubble */
+@keyframes Checklist-module__handWave__Pwk-N {
+  0% {
+    transform: rotate(0deg);
+  }
+  5% {
+    transform: rotate(14deg);
+  }
+  10% {
+    transform: rotate(-8deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-4deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  30% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.checklist-hand-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: Checklist-module__handWave__Pwk-N 5s ease infinite;
+}
+
+/* Focus rings & icon buttons */
+.IconButton-module__button__OB-PR:focus-visible {
+  box-shadow: 0 0 0 1px var(--royal400), 0 0 0 3px var(--royal100);
+  outline: none;
+}
+
+.Input-module__inputContainer__XGcwk:focus-within,
+.Input-module__inputContainer__XGcwk.Input-module__primary__8Z3XX:focus-within,
+.Input-module__inputContainer__XGcwk.Input-module__secondary__lhpSV:focus-within {
+  border-color: var(--veryVividRoyal);
+  box-shadow: 0 0 0 2px var(--veryMutedRoyal);
+}
+
+/* Tabs */
+.Tabs-module__tab__Ra7zN {
+  position: relative;
+}
+.Tabs-module__tab__Ra7zN::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: transparent;
+  transition: width 150ms ease, background-color 150ms ease;
+}
+.Tabs-module__tab__Ra7zN.Tabs-module__tabHover__ebYSY:hover {
+  color: var(--secondaryTextColor);
+}
+.Tabs-module__tab__Ra7zN.Tabs-module__tabActive__kYGJx,
+.Tabs-module__tab__Ra7zN.Tabs-module__tabActive__kYGJx:hover {
+  font: var(--accent-heading-emphasis);
+  color: var(--font-royal);
+}
+:is(
+    .Tabs-module__tab__Ra7zN.Tabs-module__tabActive__kYGJx,
+    .Tabs-module__tab__Ra7zN.Tabs-module__tabActive__kYGJx:hover
+  )::after {
+  background: var(--vividRoyal);
+  width: 100%;
+}
+
+/* Custom NoteCheckbox transitions (regular & AI sparkle) */
+.NoteCheckbox-module__checkbox__uY4Sj:hover {
+  background-color: rgba(0, 0, 0, 0);
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+}
+
+.NoteCheckbox-module__customSvgWrapper__K5Iz7 > .NoteCheckbox-module__checkboxSvg__DGkID > * {
+  transition: opacity 150ms ease;
+}
+
+.NoteCheckbox-module__customSvgWrapper__K5Iz7
+  > .NoteCheckbox-module__checkboxSvg__DGkID
+  > :not(.NoteCheckbox-module__boxSparkles__g6CFV, .NoteCheckbox-module__box__FT10Q),
+:is(
+    .NoteCheckbox-module__checkbox__uY4Sj:checked
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID,
+    .NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID
+  )
+  .NoteCheckbox-module__boxSparkles__g6CFV {
+  opacity: 0;
+}
+
+:is(
+    .NoteCheckbox-module__checkbox__uY4Sj:checked
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID,
+    .NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID
+  )
+  .NoteCheckbox-module__background__79zn9,
+:is(
+    .NoteCheckbox-module__checkbox__uY4Sj:checked
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID,
+    .NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID
+  )
+  .NoteCheckbox-module__backgroundForBoxNoSparkles__Sao8k {
+  opacity: 0.1;
+}
+
+:is(
+    .NoteCheckbox-module__checkbox__uY4Sj:checked
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID,
+    .NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID
+  )
+  .NoteCheckbox-module__box__FT10Q,
+:is(
+    .NoteCheckbox-module__checkbox__uY4Sj:checked
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID,
+    .NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+      + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+      > .NoteCheckbox-module__checkboxSvg__DGkID
+  )
+  .NoteCheckbox-module__boxNoSparkles__d4MGh {
+  opacity: 0.5;
+}
+
+.NoteCheckbox-module__checkbox__uY4Sj:checked
+  + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+  > .NoteCheckbox-module__checkboxSvg__DGkID
+  .NoteCheckbox-module__checkmark__kBb-Q,
+.NoteCheckbox-module__checkbox__uY4Sj:indeterminate
+  + .NoteCheckbox-module__customSvgWrapper__K5Iz7
+  > .NoteCheckbox-module__checkboxSvg__DGkID
+  .NoteCheckbox-module__indeterminateMark__p5iYo {
+  opacity: 1;
+}
+
+/* Action item row & group header hover reveals */
+@media (hover: hover) {
+  .ActionItemActions-module__actionsClock__uDtGW:hover {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+:is(
+    .ActionItemActions-module__actionsKebab__CpZYY,
+    .ActionItemActions-module__actionsClock__uDtGW,
+    .ActionItemActions-module__actionsAssignee__JrHZ2
+  ):focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  :is(
+      .ActionItemActions-module__actionsKebab__CpZYY,
+      .ActionItemActions-module__actionsClock__uDtGW
+    ):hover {
+    background-color: rgba(var(--dividerColor-rgb), 0.5);
+  }
+}
+
+.CreateActionItemGroupButton-module__createButton__rWg-L:hover {
+  background-color: rgba(0, 0, 0, 0);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .ActionItemGroup-module__groupHeader__iufvn:hover
+    :is(:root[data-ux-simplification="enabled"] .ActionItemGroup-module__collapseButtonCaret__K3zxB) {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  :root[data-ux-simplification="enabled"]
+    .ActionItemGroup-module__collapseButtonCaret__K3zxB:hover {
+    background-color: var(--veryMutedGrey);
+  }
+}
+
+.ActionItemGroup-module__aiBulkActionButton__paepi:hover {
+  border-color: rgba(0, 0, 0, 0);
+}
+
+@media (hover: hover) {
+  .ActionItemGroup-module__groupHeader__iufvn:hover
+    .ActionItemGroup-module__groupHeaderRight__3fQCX {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .ActionItemMeta-module__meetingsLink__uAyT7:hover {
+    color: var(--linkColor);
+  }
+}
+
+@media (hover: hover) {
+  .ActionItem-module__actionItem__-Kxu9:hover .ActionItem-module__meta__BnFVU > span,
+  .ActionItem-module__actionItem__-Kxu9:hover .ActionItem-module__actions__AF9yJ * {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .ActionItem-module__actionItem__-Kxu9:not(.ActionItem-module__selected__3SUWK):hover {
+    background-color: var(--baseLayerColor);
+  }
+}
+
+@media (hover: hover) {
+  .ActionItem-module__aiActionItem__KhYjM:not(.ActionItem-module__selected__3SUWK):hover {
+    background-color: rgba(var(--grey800-rgb), 0.06);
+  }
+}
+
+@media (hover: hover) {
+  :root[data-theme="theme-dark"]
+    .ActionItem-module__aiActionItem__KhYjM:not(.ActionItem-module__selected__3SUWK):hover {
+    background-color: rgba(var(--grey500-rgb), 0.06);
+  }
+}
+
+/* Primary Nav, Checklist & Record button interactions */
+@media (hover: hover) {
+  .RecordButton-module__recordButton__GRkOj:hover {
+    transform: scale(1.167);
+  }
+}
+
+.RecordButton-module__recordButton__GRkOj:active {
+  transform: scale(0.85);
+}
+
+.Checklist-module__bubbleWrapper__9f0sN.Checklist-module__pendingCompletion__fOeyj
+  .Checklist-module__checklistBubble__KFq0s:hover {
+  background-color: var(--completionColor);
+}
+
+.Checklist-module__checklistBubble__KFq0s:hover {
+  background-color: var(--secondaryButtonHoverColor);
+  color: var(--primaryTextColor);
+  transform: scale(1.167);
+}
+
+.Checklist-module__checklistBubble__KFq0s:active {
+  transform: scale(0.85);
+}
+
+@media (hover: none) {
+  .PrimaryNav-module__navButton__j-CEt:active {
+    color: var(--primaryTextColor);
+  }
+  .PrimaryNav-module__navButton__j-CEt:active .PrimaryNav-module__navButtonIconWrapper__LG5IZ {
+    background-color: var(--secondaryButtonHoverColor);
+  }
+}
+
+@media (hover: hover) {
+  .PrimaryNav-module__navButton__j-CEt:hover {
+    color: var(--primaryTextColor);
+  }
+  .PrimaryNav-module__navButton__j-CEt:hover .PrimaryNav-module__navButtonIconWrapper__LG5IZ {
+    background-color: var(--secondaryButtonHoverColor);
+  }
+}
+
+.PrimaryNav-module__navButton__j-CEt:focus-visible {
+  color: var(--primaryTextColor);
+  outline: none;
+}
+
+.PrimaryNav-module__navButton__j-CEt:focus-visible .PrimaryNav-module__navButtonIconWrapper__LG5IZ {
+  background-color: var(--secondaryButtonHoverColor);
+}
+
+/* Ask Fellow Header Button */
+.AskFellowButton-module__askFellowButton__ZvXGV {
+  --gradientStart: rgba(125, 0, 255, 0.2);
+  --gradientEnd: rgba(37, 99, 235, 0.2);
+  --hoverOverlay: rgba(0, 0, 0, 0);
+  background: linear-gradient(var(--hoverOverlay), var(--hoverOverlay)),
+    linear-gradient(115deg, var(--gradientStart) 25.26%, var(--gradientEnd) 101.11%);
+  transition: background 150ms ease, filter 150ms ease;
+}
+
+.AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL {
+  --gradientStart: rgba(125, 0, 255, 0.35);
+  --gradientEnd: rgba(37, 99, 235, 0.35);
+}
+
+.AskFellowButton-module__askFellowButton__ZvXGV:hover {
+  --hoverOverlay: rgba(0, 0, 0, 0.1);
+}
+
+.AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL:hover {
+  --gradientStart: #7d00ff33;
+  --gradientEnd: #2563eb26;
+  --hoverOverlay: #0000;
+}
+
+:root[data-theme="theme-dark"]
+  .AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL:hover {
+  --gradientStart: #7d00ff66;
+  --gradientEnd: #2563eb59;
+}
+
+.ask-fellow-text-gradient {
+  background-image: linear-gradient(90deg, rgb(145, 120, 250) 0%, rgb(189, 206, 255) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ask Fellow Panel Pills & Composer */
+.Pill-module__bordered__TtzRx.Pill-module__interactive__7yMdI:hover {
+  background-color: var(--baseLayerColor);
+}
+
+.Pill-module__pill__EBhNS.Pill-module__interactive__7yMdI:focus-visible {
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 1px;
+}
+
+.MessageInput-module__messageInputContainer__dOd6-:focus-within {
+  box-shadow:
+    0px 2px 12px 0px color-mix(in srgb, var(--askFellowMessageInputShadowColor) 8%, transparent),
+    0px 9px 20px 0px color-mix(in srgb, var(--askFellowMessageInputShadowColor) 10%, transparent);
+}
+
+@media (hover: hover) {
+  .LandingPage-module__landingPageSnippetSection__hVB3S:hover
+    .LandingPage-module__allShortcutsButton__5opEs {
+    opacity: 1;
+  }
+}
+
+/* Mobile Floating Ask Fellow Pill & Bottom Navbar */
+.AskFellowInput-module__askFellowInput__bjzmk {
+  transition: transform 120ms ease;
+}
+
+.AskFellowInput-module__askFellowInput__bjzmk:active {
+  transform: scale(1.02);
+}
+
+.AskFellowInput-module__askFellowInput__bjzmk:active .AskFellowInput-module__askFellowIcon__d3YFY,
+.AskFellowInput-module__askFellowInput__bjzmk:active .AskFellowInput-module__arrowUpIcon__9f3Ty {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .Navbar-module__navButton__3vHn8:active {
+    color: var(--primaryTextColor);
+  }
+}
+
+/* Mobile frosted glass surface */
+.mobile-glass-pill {
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    rgba(0, 0, 0, 0.12) 0px 8px 40px 0px,
+    rgba(255, 255, 255, 0.15) 1px 1px 0px 0px inset,
+    rgba(255, 255, 255, 0.08) -1px -1px 0px 0px inset;
+}
+
+/* Subtle button hover helpers matching Fellow dark theme */
+.fellow-secondary-btn {
+  background-color: rgba(245, 245, 247, 0.06);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.fellow-secondary-btn:hover {
+  background-color: rgba(245, 245, 247, 0.1);
+}
+
+.fellow-icon-btn {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.fellow-icon-btn:hover {
+  background-color: rgba(245, 245, 247, 0.08);
+}
+
+.fellow-primary-btn {
+  background-color: rgb(0, 90, 235);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+.fellow-primary-btn:hover:not(:disabled) {
+  background-color: rgb(22, 108, 245);
+}
