@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  AskFellowSolidIcon,
   BellIcon,
   ChevronDownIcon,
   CircleQuestionIcon,
   MagnifyingGlassIcon,
   StarIcon,
 } from './Icons';
+import { FellowStarMark, NebulaMarbleCanvas } from './NebulaMarbleShader';
 import { Avatar } from './Avatar';
 import { CURRENT_USER, WORKSPACE_AVATAR_URL } from '../data/initialData';
 
@@ -213,20 +213,37 @@ export function TitleBar({
           <span className="truncate">Search…</span>
         </button>
 
-        {/* Ask Fellow Toggle Button */}
+        {/* Ask Fellow Toggle Button (Nebula Marble Shader + High-Contrast Scrim) */}
         <button
           type="button"
           onClick={onToggleAskFellow}
           aria-pressed={askFellowOpen}
-          className={`AskFellowButton-module__askFellowButton__ZvXGV ${
-            askFellowOpen ? 'AskFellowButton-module__open__4KIeL' : ''
-          } flex items-center gap-[6px] h-[26px] px-[9px] ml-[4px] rounded-[6px] cursor-pointer shrink-0`}
+          className={`group relative overflow-hidden flex items-center gap-[6px] h-[26px] px-[10px] ml-[4px] rounded-[6px] cursor-pointer shrink-0 transition-[box-shadow,transform] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[rgb(178,205,249)] focus-visible:outline-offset-2 ${
+            askFellowOpen
+              ? 'ring-1 ring-inset ring-[rgba(202,212,255,0.52)] shadow-[0_0_14px_rgba(75,57,200,0.42)]'
+              : 'ring-1 ring-inset ring-[rgba(180,192,255,0.28)] hover:ring-[rgba(196,208,255,0.46)]'
+          }`}
         >
-          <AskFellowSolidIcon
-            size={13}
-            className="text-[rgb(145,120,250)] shrink-0"
+          <NebulaMarbleCanvas
+            palette="fellow"
+            seed={1.4}
+            speed={0.75}
+            scale={1.65}
+            className="absolute inset-0 w-full h-full"
           />
-          <span className="ask-fellow-text-gradient text-[12px] font-medium leading-[15px] whitespace-nowrap">
+          <span
+            aria-hidden="true"
+            className={`absolute inset-0 transition-colors pointer-events-none ${
+              askFellowOpen
+                ? 'bg-[rgba(10,12,24,0.32)] group-hover:bg-[rgba(10,12,24,0.24)]'
+                : 'bg-[rgba(10,12,24,0.48)] group-hover:bg-[rgba(10,12,24,0.34)]'
+            }`}
+          />
+          <FellowStarMark
+            size={13}
+            className="relative z-10 text-white shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]"
+          />
+          <span className="relative z-10 text-[12px] font-semibold tracking-[-0.01em] leading-[15px] text-white whitespace-nowrap [text-shadow:0_1px_2px_rgba(0,0,0,0.75)]">
             Ask Fellow
           </span>
         </button>

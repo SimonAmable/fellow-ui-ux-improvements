@@ -5,6 +5,8 @@ import {
   CalendarNavIcon,
   CheckIcon,
   CircleUpIcon,
+  FileLinesIcon,
+  HashtagIcon,
   LibraryNavIcon,
   MicrophoneIcon,
   MoreDotsNavIcon,
@@ -16,6 +18,7 @@ interface PrimaryNavProps {
   onOpenUpgrade: () => void;
   onStartRecording: () => void;
   isRecording: boolean;
+  onShowToast?: (message: string) => void;
 }
 
 export function PrimaryNav({
@@ -24,6 +27,7 @@ export function PrimaryNav({
   onOpenUpgrade,
   onStartRecording,
   isRecording,
+  onShowToast,
 }: PrimaryNavProps) {
   const [checklistOpen, setChecklistOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -37,8 +41,18 @@ export function PrimaryNav({
         setMoreOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setChecklistOpen(false);
+        setMoreOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const onboardingSteps = [
@@ -58,7 +72,7 @@ export function PrimaryNav({
     <aside
       ref={navRef}
       aria-label="Primary navigation"
-      className="hidden md:flex flex-col items-center justify-between w-[72px] shrink-0 pb-[8px] pt-[4px] select-none relative z-20"
+      className="hidden md:flex flex-col items-center justify-between w-[72px] shrink-0 pb-[8px] pt-[4px] select-none relative z-40"
     >
       {/* Top nav items */}
       <nav className="w-full">
@@ -156,10 +170,26 @@ export function PrimaryNav({
           <li className="w-full flex justify-center relative">
             <button
               type="button"
+              aria-haspopup="menu"
+              aria-expanded={moreOpen}
               onClick={() => setMoreOpen((v) => !v)}
-              className="PrimaryNav-module__navButton__j-CEt flex flex-col items-center gap-[2px] w-[60px] py-[2px] text-[rgb(180,196,204)] cursor-pointer transition-colors"
+              className={`PrimaryNav-module__navButton__j-CEt flex flex-col items-center gap-[2px] w-[60px] py-[2px] cursor-pointer transition-colors ${
+                activeSection === 'templates' || activeSection === 'tags'
+                  ? 'text-[rgb(89,148,242)]'
+                  : moreOpen
+                    ? 'text-white'
+                    : 'text-[rgb(180,196,204)]'
+              }`}
             >
-              <div className="PrimaryNav-module__navButtonIconWrapper__LG5IZ w-[36px] h-[36px] rounded-[8px] flex items-center justify-center transition-colors">
+              <div
+                className={`PrimaryNav-module__navButtonIconWrapper__LG5IZ w-[36px] h-[36px] rounded-[8px] flex items-center justify-center transition-colors ${
+                  activeSection === 'templates' || activeSection === 'tags'
+                    ? 'bg-[rgba(143,182,246,0.1)]'
+                    : moreOpen
+                      ? 'bg-[rgba(245,245,247,0.1)]'
+                      : ''
+                }`}
+              >
                 <MoreDotsNavIcon size={24} />
               </div>
               <span className="font-display text-[9px] font-medium leading-[12px] whitespace-nowrap">
@@ -168,17 +198,125 @@ export function PrimaryNav({
             </button>
 
             {moreOpen && (
-              <div className="absolute left-[68px] top-0 w-[196px] rounded-[10px] bg-[rgb(24,34,38)] border border-[rgb(59,71,77)] shadow-[0_12px_32px_rgba(0,0,0,0.45)] p-[6px] z-50">
-                {['Templates', 'Feedback', 'Channels', 'Analytics', 'Integrations'].map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setMoreOpen(false)}
-                    className="w-full text-left px-[10px] py-[7px] rounded-[6px] text-[13px] text-[rgb(180,196,204)] hover:bg-[rgba(245,245,247,0.08)] hover:text-white transition-colors cursor-pointer"
+              <div
+                data-side="right"
+                data-align="start"
+                role="menu"
+                aria-orientation="vertical"
+                data-state="open"
+                className="menu-module__content__ksHJT PreviewPanel-module__thingThatFadesIn__toTYN absolute left-[72px] top-0 w-[312px] min-w-[120px] max-h-[945px] p-[6px] rounded-[10px] bg-[rgb(24,34,38)] border border-[rgb(59,71,77)] text-white overflow-y-auto z-[9999] text-left flex flex-col gap-[2px]"
+              >
+                {/* Templates */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onSelectSection('templates');
+                  }}
+                  className="menu-module__item__RRfj1 NavMoreMenu-module__moreMenuItem__9AgVW flex items-center gap-[12px] w-full h-[52px] px-[8px] rounded-[8px] bg-transparent border-0 text-left cursor-pointer shrink-0"
+                >
+                  <span
+                    className={`w-[36px] h-[36px] rounded-[8px] inline-flex items-center justify-center shrink-0 transition-colors ${
+                      activeSection === 'templates'
+                        ? 'bg-[rgba(143,182,246,0.1)] text-[rgb(89,148,242)]'
+                        : 'text-white'
+                    }`}
                   >
-                    {item}
-                  </button>
-                ))}
+                    <FileLinesIcon size={20} className="w-[20px] h-[20px]" />
+                  </span>
+                  <span className="NavMoreMenu-module__moreMenuItemContent__CvX20 flex flex-col justify-between h-[36px] min-w-0 flex-1">
+                    <span
+                      className={`block text-[14px] font-medium leading-[18px] truncate ${
+                        activeSection === 'templates' ? 'text-[rgb(89,148,242)]' : 'text-white'
+                      }`}
+                    >
+                      Templates
+                    </span>
+                    <small className="block text-[12px] font-normal leading-[16px] text-[rgb(180,196,204)] truncate">
+                      Create and manage custom templates
+                    </small>
+                  </span>
+                </button>
+
+                {/* Analytics */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onOpenUpgrade();
+                  }}
+                  className="menu-module__item__RRfj1 NavMoreMenu-module__moreMenuItem__9AgVW flex items-center gap-[12px] w-full h-[52px] px-[8px] rounded-[8px] bg-transparent border-0 text-left cursor-pointer shrink-0"
+                >
+                  <span className="w-[36px] h-[36px] rounded-[8px] inline-flex items-center justify-center text-[var(--billingColor)] shrink-0">
+                    <CircleUpIcon size={20} className="w-[20px] h-[20px]" />
+                  </span>
+                  <span className="NavMoreMenu-module__moreMenuItemContent__CvX20 flex flex-col justify-between h-[36px] min-w-0 flex-1">
+                    <span className="block text-[14px] font-medium leading-[18px] text-white truncate">
+                      Analytics
+                    </span>
+                    <small className="block text-[12px] font-normal leading-[16px] text-[rgb(180,196,204)] truncate">
+                      Key metrics for your meetings
+                    </small>
+                  </span>
+                </button>
+
+                {/* Trackers */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onOpenUpgrade();
+                  }}
+                  className="menu-module__item__RRfj1 NavMoreMenu-module__moreMenuItem__9AgVW flex items-center gap-[12px] w-full h-[52px] px-[8px] rounded-[8px] bg-transparent border-0 text-left cursor-pointer shrink-0"
+                >
+                  <span className="w-[36px] h-[36px] rounded-[8px] inline-flex items-center justify-center text-[var(--billingColor)] shrink-0">
+                    <CircleUpIcon size={20} className="w-[20px] h-[20px]" />
+                  </span>
+                  <span className="NavMoreMenu-module__moreMenuItemContent__CvX20 flex flex-col justify-between h-[36px] min-w-0 flex-1">
+                    <span className="block text-[14px] font-medium leading-[18px] text-white truncate">
+                      Trackers
+                    </span>
+                    <small className="block text-[12px] font-normal leading-[16px] text-[rgb(180,196,204)] truncate">
+                      Track keywords, phrases, or concepts
+                    </small>
+                  </span>
+                </button>
+
+                {/* Tags */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onSelectSection('tags');
+                  }}
+                  className="menu-module__item__RRfj1 NavMoreMenu-module__moreMenuItem__9AgVW flex items-center gap-[12px] w-full h-[52px] px-[8px] rounded-[8px] bg-transparent border-0 text-left cursor-pointer shrink-0"
+                >
+                  <span
+                    className={`w-[36px] h-[36px] rounded-[8px] inline-flex items-center justify-center shrink-0 transition-colors ${
+                      activeSection === 'tags'
+                        ? 'bg-[rgba(143,182,246,0.1)] text-[rgb(89,148,242)]'
+                        : 'text-white'
+                    }`}
+                  >
+                    <HashtagIcon size={20} className="w-[20px] h-[20px]" />
+                  </span>
+                  <span className="NavMoreMenu-module__moreMenuItemContent__CvX20 flex flex-col justify-between h-[36px] min-w-0 flex-1">
+                    <span
+                      className={`block text-[14px] font-medium leading-[18px] truncate ${
+                        activeSection === 'tags' ? 'text-[rgb(89,148,242)]' : 'text-white'
+                      }`}
+                    >
+                      Tags
+                    </span>
+                    <small className="block text-[12px] font-normal leading-[16px] text-[rgb(180,196,204)] truncate">
+                      Organize content in your workspace
+                    </small>
+                  </span>
+                </button>
               </div>
             )}
           </li>

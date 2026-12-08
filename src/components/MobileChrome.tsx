@@ -5,12 +5,12 @@ import { Avatar } from './Avatar';
 import {
   ActionItemsNavIcon,
   ArrowUpIcon,
-  AskFellowOutlineGradientIcon,
   BellIcon,
   CalendarNavIcon,
   LibraryNavIcon,
   MagnifyingGlassIcon,
 } from './Icons';
+import { FellowMarbleIcon, NebulaMarbleCanvas } from './NebulaMarbleShader';
 
 const TOP_BLUR_BANDS = [
   { blur: 48, stop: '0%', end: '25%' },
@@ -161,24 +161,36 @@ export function MobileBottomControls({
       <button
         type="button"
         onClick={onOpenAskFellow}
-        className="AskFellowInput-module__askFellowInput__bjzmk mobile-glass-pill pointer-events-auto relative z-10 w-full flex items-center justify-between pl-[12px] pr-[6px] py-[6px] rounded-[50px] cursor-pointer text-left"
+        className="AskFellowInput-module__askFellowInput__bjzmk mobile-glass-pill pointer-events-auto relative z-10 w-full flex items-center justify-between pl-[10px] pr-[6px] py-[6px] rounded-[50px] cursor-pointer text-left"
       >
         <div className="flex items-center gap-[10px] min-w-0">
-          <AskFellowOutlineGradientIcon
-            size={22}
+          <FellowMarbleIcon
+            size={26}
+            palette="fellow"
+            seed={2.4}
             className="AskFellowInput-module__askFellowIcon__d3YFY shrink-0"
           />
-          <span className="text-[15px] text-[rgb(180,196,204)] truncate">
+          <span className="text-[15px] text-[rgb(196,210,218)] truncate">
             Ask Fellow anything…
           </span>
         </div>
-        <span
-          className="AskFellowInput-module__arrowUpIcon__9f3Ty w-[34px] h-[34px] rounded-full flex items-center justify-center text-white shrink-0"
-          style={{
-            backgroundImage: 'linear-gradient(135deg, #8b5cf6 0%, #5994f2 100%)',
-          }}
-        >
-          <ArrowUpIcon size={13} />
+        <span className="AskFellowInput-module__arrowUpIcon__9f3Ty relative overflow-hidden w-[34px] h-[34px] rounded-full flex items-center justify-center text-white shrink-0 ring-1 ring-inset ring-white/25">
+          <NebulaMarbleCanvas
+            palette="fellow"
+            seed={4.8}
+            speed={0.8}
+            scale={1.9}
+            orbMode
+            className="absolute inset-0 w-full h-full"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-[rgba(10,12,24,0.22)] pointer-events-none"
+          />
+          <ArrowUpIcon
+            size={13}
+            className="relative z-10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+          />
         </span>
       </button>
 

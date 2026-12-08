@@ -1,4 +1,6 @@
-export type PrimaryNavSection = 'calendar' | 'library' | 'action-items';
+import type { MarblePaletteKey } from './components/NebulaMarbleShader';
+
+export type PrimaryNavSection = 'calendar' | 'library' | 'action-items' | 'templates' | 'tags';
 
 export type ActionItemsTab = 'my-items' | 'assigned-to-others';
 
@@ -33,9 +35,19 @@ export interface ActionItemGroup {
 export interface ShortcutDefinition {
   id: string;
   label: string;
-  icon: 'comment' | 'user-graduate' | 'bullseye' | 'trophy' | 'chart-line';
-  gradient: string;
+  icon:
+    | 'comment'
+    | 'user-graduate'
+    | 'bullseye'
+    | 'trophy'
+    | 'chart-line'
+    | 'file-lines'
+    | 'sparkles'
+    | 'clock';
+  shaderPalette: MarblePaletteKey;
+  shaderSeed: number;
   prompt: string;
+  featured?: boolean;
 }
 
 export interface ChatMessage {

@@ -20,6 +20,8 @@ import { MobileBottomControls, MobileHeader } from './components/MobileChrome';
 import {
   CalendarNavIcon,
   CheckIcon,
+  FileLinesIcon,
+  HashtagIcon,
   LibraryNavIcon,
   MagnifyingGlassIcon,
   XmarkIcon,
@@ -273,6 +275,7 @@ export default function App() {
           onSelectSection={setActiveSection}
           onOpenUpgrade={() => setUpgradeModalOpen(true)}
           isRecording={isRecording}
+          onShowToast={showToast}
           onStartRecording={() => {
             setIsRecording((prev) => {
               const next = !prev;
@@ -425,6 +428,84 @@ export default function App() {
                         Open extracted action items →
                       </button>
                     </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === 'templates' && (
+            <section className="flex flex-col flex-1 min-w-0 h-full bg-[rgb(24,34,38)] md:rounded-t-[8px] md:mr-[8px] md:shadow-[0_9px_20px_rgba(0,0,0,0.25)] overflow-y-auto p-[24px] pt-[74px] md:pt-[24px] pb-[156px] md:pb-[24px]">
+              <div className="max-w-[820px] mx-auto w-full">
+                <div className="flex items-center justify-between mb-[20px]">
+                  <div className="flex items-center gap-[10px]">
+                    <FileLinesIcon size={20} className="text-[rgb(89,148,242)]" />
+                    <h1 className="font-display text-[16px] font-medium text-white m-0">
+                      Templates
+                    </h1>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSection('action-items')}
+                    className="fellow-secondary-btn h-[28px] px-[12px] rounded-[6px] text-[12.5px] font-medium text-white cursor-pointer"
+                  >
+                    Back to Action items
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
+                  {[
+                    {
+                      title: 'Weekly Team Sync',
+                      desc: 'Agenda, wins, blockers, and assigned follow-ups.',
+                    },
+                    {
+                      title: '1-on-1 Check-in',
+                      desc: 'Priorities, feedback, coaching notes, and next steps.',
+                    },
+                  ].map((tpl) => (
+                    <div
+                      key={tpl.title}
+                      className="rounded-[10px] border border-[rgb(39,50,56)] bg-[rgb(16,22,26)]/60 p-[16px]"
+                    >
+                      <div className="font-display text-[14.5px] font-medium text-white">
+                        {tpl.title}
+                      </div>
+                      <div className="text-[12.5px] text-[rgb(154,171,178)] mt-[4px]">
+                        {tpl.desc}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === 'tags' && (
+            <section className="flex flex-col flex-1 min-w-0 h-full bg-[rgb(24,34,38)] md:rounded-t-[8px] md:mr-[8px] md:shadow-[0_9px_20px_rgba(0,0,0,0.25)] overflow-y-auto p-[24px] pt-[74px] md:pt-[24px] pb-[156px] md:pb-[24px]">
+              <div className="max-w-[820px] mx-auto w-full">
+                <div className="flex items-center justify-between mb-[20px]">
+                  <div className="flex items-center gap-[10px]">
+                    <HashtagIcon size={20} className="text-[rgb(89,148,242)]" />
+                    <h1 className="font-display text-[16px] font-medium text-white m-0">
+                      Tags
+                    </h1>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSection('action-items')}
+                    className="fellow-secondary-btn h-[28px] px-[12px] rounded-[6px] text-[12.5px] font-medium text-white cursor-pointer"
+                  >
+                    Back to Action items
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-[8px]">
+                  {['#onboarding', '#interview', '#follow-up', '#ai-notes'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-[10px] py-[6px] rounded-[8px] border border-[rgb(39,50,56)] bg-[rgb(16,22,26)]/60 text-[13px] text-[rgb(180,196,204)]"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>

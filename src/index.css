@@ -23,6 +23,7 @@
   --secondaryButtonHoverColor: rgba(245, 245, 247, 0.1);
   --askFellowMessageInputShadowColor: #8b5cf6;
   --completionColor: rgb(37, 184, 120);
+  --billingColor: rgb(227, 166, 0);
   --primaryColor: rgb(0, 90, 235);
   --font-ui: Inter, system-ui, -apple-system, sans-serif;
   --font-display: "Sharp Grotesk", "Space Grotesk", Inter, system-ui, -apple-system, sans-serif;
@@ -385,44 +386,6 @@ body,
   background-color: var(--secondaryButtonHoverColor);
 }
 
-/* Ask Fellow Header Button */
-.AskFellowButton-module__askFellowButton__ZvXGV {
-  --gradientStart: rgba(125, 0, 255, 0.2);
-  --gradientEnd: rgba(37, 99, 235, 0.2);
-  --hoverOverlay: rgba(0, 0, 0, 0);
-  background: linear-gradient(var(--hoverOverlay), var(--hoverOverlay)),
-    linear-gradient(115deg, var(--gradientStart) 25.26%, var(--gradientEnd) 101.11%);
-  transition: background 150ms ease, filter 150ms ease;
-}
-
-.AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL {
-  --gradientStart: rgba(125, 0, 255, 0.35);
-  --gradientEnd: rgba(37, 99, 235, 0.35);
-}
-
-.AskFellowButton-module__askFellowButton__ZvXGV:hover {
-  --hoverOverlay: rgba(0, 0, 0, 0.1);
-}
-
-.AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL:hover {
-  --gradientStart: #7d00ff33;
-  --gradientEnd: #2563eb26;
-  --hoverOverlay: #0000;
-}
-
-:root[data-theme="theme-dark"]
-  .AskFellowButton-module__askFellowButton__ZvXGV.AskFellowButton-module__open__4KIeL:hover {
-  --gradientStart: #7d00ff66;
-  --gradientEnd: #2563eb59;
-}
-
-.ask-fellow-text-gradient {
-  background-image: linear-gradient(90deg, rgb(145, 120, 250) 0%, rgb(189, 206, 255) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Ask Fellow Panel Pills & Composer */
 .Pill-module__bordered__TtzRx.Pill-module__interactive__7yMdI:hover {
   background-color: var(--baseLayerColor);
@@ -435,15 +398,8 @@ body,
 
 .MessageInput-module__messageInputContainer__dOd6-:focus-within {
   box-shadow:
-    0px 2px 12px 0px color-mix(in srgb, var(--askFellowMessageInputShadowColor) 8%, transparent),
-    0px 9px 20px 0px color-mix(in srgb, var(--askFellowMessageInputShadowColor) 10%, transparent);
-}
-
-@media (hover: hover) {
-  .LandingPage-module__landingPageSnippetSection__hVB3S:hover
-    .LandingPage-module__allShortcutsButton__5opEs {
-    opacity: 1;
-  }
+    0px 2px 14px 0px rgba(75, 57, 200, 0.22),
+    0px 9px 22px 0px rgba(75, 57, 200, 0.16);
 }
 
 /* Mobile Floating Ask Fellow Pill & Bottom Navbar */
@@ -500,3 +456,34 @@ body,
 .fellow-primary-btn:hover:not(:disabled) {
   background-color: rgb(22, 108, 245);
 }
+
+/* PrimaryNav More Menu (Radix popover exact styles & fade-in) */
+@keyframes moreMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.menu-module__content__ksHJT.PreviewPanel-module__thingThatFadesIn__toTYN {
+  box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.5);
+  transition-property: opacity, transform;
+  transition-duration: 0.16s, 0.16s;
+  transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.25, 1, 0.5, 1);
+  animation: moreMenuFadeIn 0.16s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.menu-module__item__RRfj1.NavMoreMenu-module__moreMenuItem__9AgVW {
+  transition: background-color 120ms ease;
+}
+
+.menu-module__item__RRfj1.NavMoreMenu-module__moreMenuItem__9AgVW:hover,
+.menu-module__item__RRfj1.NavMoreMenu-module__moreMenuItem__9AgVW:focus-visible {
+  background-color: var(--baseLayerColor);
+  outline: none;
+}
+
